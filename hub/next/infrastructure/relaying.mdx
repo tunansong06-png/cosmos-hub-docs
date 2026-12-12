@@ -59,6 +59,20 @@ Why these values:
 
 The full key reference is in the Hermes [configuration docs](https://hermes.informal.systems/documentation/configuration/configure-hermes.html).
 
+### Match the endpoints to the Hub chain entry
+
+The example uses push mode. Replace all three addresses with endpoints for `cosmoshub-4`. If you use a hosted node, the [Chain.Love Cosmos API directory](https://cosmos.chain.love/toolbox/apis) lists supported interfaces under "Available APIs". Match each field to the service it needs.
+
+| Hermes field | Service | Directory label |
+| --- | --- | --- |
+| `rpc_addr` | CometBFT HTTP RPC for queries and broadcasts | Tendermint RPC (HTTP) |
+| `grpc_addr` | Native Cosmos SDK gRPC for application queries | Cosmos (gRPC) |
+| `event_source.url` | CometBFT WebSocket for event subscriptions | Tendermint RPC (WS) |
+
+An endpoint that only serves REST cannot handle native gRPC calls. Check that `/status` on the HTTP RPC returns `cosmoshub-4` in `result.node_info.network`. Verify the WebSocket path and subscription support separately with the provider.
+
+Run `hermes config validate` to check the configuration, then `hermes health-check` to check the configured chains.
+
 ## Keys and funding
 
 Hermes needs a Hub account with uatom for fees:
